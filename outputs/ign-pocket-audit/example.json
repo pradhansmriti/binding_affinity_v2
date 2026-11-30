@@ -1,0 +1,66 @@
+{
+  "inputs_sha256": {
+    "protein": "a80de2e8e0739688e078b980ae643749448b10022624d8bf402061d9965edc79",
+    "ligand": "aedbeed64901340b5c2cf1a07cbc15c7ba653d0ad16865b056944d3665f0cb78",
+    "example": "86592edc69725ff41eb25529de1f55ba4001924bbab844c754df772ac83a4370"
+  },
+  "rdkit_version": "2026.03.6",
+  "selection": "whole residues with any heavy atom strictly within cutoff of a ligand heavy atom",
+  "cutoff_angstrom": 10.0,
+  "ligand_max_displacement_angstrom": 1.8468178273255614e-06,
+  "pocket_max_displacement_angstrom": 2.0185633757800134e-06,
+  "reference_residues": 39,
+  "selected_residues": 32,
+  "reference_only": [
+    {
+      "chain": "A",
+      "number": 270,
+      "insertion": "",
+      "name": "LEU",
+      "minimum_heavy_atom_distance_angstrom": 10.699781
+    },
+    {
+      "chain": "A",
+      "number": 279,
+      "insertion": "",
+      "name": "ALA",
+      "minimum_heavy_atom_distance_angstrom": 10.104094
+    },
+    {
+      "chain": "A",
+      "number": 284,
+      "insertion": "",
+      "name": "VAL",
+      "minimum_heavy_atom_distance_angstrom": 10.433634
+    },
+    {
+      "chain": "A",
+      "number": 286,
+      "insertion": "",
+      "name": "ASN",
+      "minimum_heavy_atom_distance_angstrom": 10.614923
+    },
+    {
+      "chain": "A",
+      "number": 292,
+      "insertion": "",
+      "name": "CYS",
+      "minimum_heavy_atom_distance_angstrom": 10.122959
+    },
+    {
+      "chain": "A",
+      "number": 318,
+      "insertion": "",
+      "name": "ARG",
+      "minimum_heavy_atom_distance_angstrom": 11.158036
+    },
+    {
+      "chain": "A",
+      "number": 335,
+      "insertion": "",
+      "name": "GLN",
+      "minimum_heavy_atom_distance_angstrom": 11.045269
+    }
+  ],
+  "selected_only": []
+}

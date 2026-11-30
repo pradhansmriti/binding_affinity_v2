@@ -1,0 +1,82 @@
+{
+  "EGFR": {
+    "deepdta": {
+      "n": 22,
+      "pearson": 0.08153971862407357,
+      "rmse_energy_equivalent_298K": 1.4457122729907814,
+      "rmse_p_affinity": 1.0597144493041093,
+      "spearman": 0.16436035673769675
+    },
+    "excluded": [
+      {
+        "id": "2JIU",
+        "reason": "expected one ATOM chain, found ['A', 'B']"
+      }
+    ],
+    "input_count": 23,
+    "rf_matched": {
+      "0": {
+        "n": 22,
+        "pearson": 0.3575198666034775,
+        "rmse_energy_equivalent_298K": 1.066499823655343,
+        "rmse_p_affinity": 0.7817497951855997,
+        "spearman": 0.2761931767860265
+      },
+      "1": {
+        "n": 22,
+        "pearson": 0.36312055789255937,
+        "rmse_energy_equivalent_298K": 1.0700273967621698,
+        "rmse_p_affinity": 0.7843355242148953,
+        "spearman": 0.3631742590458385
+      },
+      "2": {
+        "n": 22,
+        "pearson": 0.48715688927058826,
+        "rmse_energy_equivalent_298K": 1.0162210831275829,
+        "rmse_p_affinity": 0.7448952226503225,
+        "spearman": 0.4450720313034537
+      }
+    }
+  },
+  "mpro": {
+    "deepdta": {
+      "n": 40,
+      "pearson": 0.2973318615293916,
+      "rmse_energy_equivalent_298K": 1.3097870856312075,
+      "rmse_p_affinity": 0.9600805956249634,
+      "spearman": 0.35794708357969723
+    },
+    "deepdta_pKa_full_sensitivity": {
+      "n": 40,
+      "pearson": 0.2749927275194154,
+      "rmse_energy_equivalent_298K": 1.2993636024617876,
+      "rmse_p_affinity": 0.9524401294457137,
+      "spearman": 0.3283918197978874
+    },
+    "excluded": [],
+    "input_count": 40,
+    "rf_matched": {
+      "0": {
+        "n": 40,
+        "pearson": 0.664085737062184,
+        "rmse_energy_equivalent_298K": 1.2731725295383487,
+        "rmse_p_affinity": 0.9332419397794336,
+        "spearman": 0.7261809895058484
+      },
+      "1": {
+        "n": 40,
+        "pearson": 0.7113717809509248,
+        "rmse_energy_equivalent_298K": 1.2011138111942847,
+        "rmse_p_affinity": 0.8804225327271794,
+        "spearman": 0.7314350121689398
+      },
+      "2": {
+        "n": 40,
+        "pearson": 0.6856384377719341,
+        "rmse_energy_equivalent_298K": 1.2776564679990743,
+        "rmse_p_affinity": 0.9365286894774156,
+        "spearman": 0.7390345806637686
+      }
+    }
+  }
+}

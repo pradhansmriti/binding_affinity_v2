@@ -27,3 +27,21 @@ Re-run using the recorded isolated environment, a restored pinned upstream check
 ```
 
 The metadata, checkpoint and dictionary hashes are recorded; these scripts do not download source or certify its origin. For reproducibility restore source at the stated pinned commit and verify the hashes. `scripts/deepdta_plot.py` regenerates the current fixed-path figure. Training and target-specific evaluations remain open.
+
+## Exploratory target evaluation from structure-derived sequences
+
+The released Mpro and EGFR `info.csv` files do not supply protein sequences. To make a transparent sensitivity assessment, we extracted residues from the single ATOM chain in each released `protein.pdb`, in file order, and used the target metadata's canonicalized isomeric SMILES. This is **not a recovered author protocol**: observed structures may omit residues, contain engineered mutations or represent only a domain, and sequence representation can materially affect DeepDTA predictions. We required a single ATOM chain and canonical amino acids, rejected inputs above the training limits, and recorded every exclusion. Mpro chain identifiers were checked against the target metadata. The result is a single released checkpoint, not independent retraining or three initializations. Predictions are interpreted as p-affinity and their 298.15 K energy-equivalent RMSE is conditional on that unverified scale and author conversion.
+
+| Target / provisional label | Coverage | DeepDTA RMSE p-units | DeepDTA energy-equivalent RMSE | DeepDTA Pearson | RF matched-ID mean energy-equivalent RMSE (three seeds) |
+|---|---:|---:|---:|---:|---:|
+| Mpro / `pKa_reliable` | 40/40 | 0.960 | 1.310 | 0.297 | 1.251 |
+| EGFR / `value` | 22/23 | 1.060 | 1.446 | 0.082 | 1.051 |
+
+EGFR 2JIU was excluded because its released protein file contains ATOM chains A and B; no author choice of chain is established. The Mpro `pKa_full` sensitivity gives DeepDTA RMSE 0.952 p-units (1.299 energy-equivalent) and Pearson 0.275. On the matching subsets, RF metrics are calculated separately per seed and averaged only for the table; the [plot](outputs/deepdta-targets/predictions.png) shows RF mean predictions for visualization, not calculation of the per-seed RMSE. EGFR overlaps internal validation/test IDs as documented in [target results](TARGET-RESULTS.md), so this is not an independent test of all prior model development. Different model input representations and the sequence uncertainty prevent attributing differences to model quality alone.
+
+The [saved predictions](outputs/deepdta-targets/) include exact sequences, chains, canonical SMILES, labels, checkpoint scores and matched RF scores; `results.json` records per-seed metrics and exclusions. The manifest hashes the inputs, model, inference script and numerical results. The target archives were re-downloaded at the pinned source revision and matched the previously recorded SHA-256 values in [target results](TARGET-RESULTS.md). A second fresh inference run reproduced both prediction CSVs and results JSON byte-for-byte. This confirms repeatability in the recorded environment, not author equivalence. Existing author question 5 should also request target sequence representations and sample IDs.
+
+```sh
+/path/to/python scripts/deepdta_targets.py --source /path/to/LP-PDBBind --targets /path/to/extracted-targets --rf outputs/target-evaluation --output /path/to/new-output
+MPLCONFIGDIR=/tmp/mpl /path/to/python scripts/deepdta_targets_plot.py /path/to/new-output
+```
