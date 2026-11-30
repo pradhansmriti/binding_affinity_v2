@@ -68,6 +68,8 @@ def main():
     p.add_argument('--train', required=True)
     p.add_argument('--query', required=True)
     p.add_argument('--chain-policy', required=True, choices=['reject', 'strip'])
+    p.add_argument('--alignment-order', choices=['query-first', 'metadata-order'],
+                   default='query-first', help='metadata-order follows released row order as a proxy for the notebook upper triangle')
     p.add_argument('--output', required=True)
     args = p.parse_args()
     train, query = ids(args.train), ids(args.query)
@@ -76,6 +78,7 @@ def main():
     with open(args.metadata, newline='') as f:
         rows = list(csv.DictReader(f))
     meta = {r['']: r for r in rows}
+    metadata_order = {r['']: index for index, r in enumerate(rows)}
     if len(meta) != len(rows):
         raise ValueError('duplicate metadata ID')
     if set(train + query) - meta.keys():
@@ -99,7 +102,9 @@ def main():
             if state != 'ok' or not category:
                 w.writerow({'query_id':q, 'status':state if category else 'missing_category'})
                 continue
-            cache_key = (category, seq)
+            # Metadata order changes orientation pair-by-pair; identical queries
+            # at different positions cannot safely share their neighbor result.
+            cache_key = (category, seq, metadata_order[q] if args.alignment_order == 'metadata-order' else None)
             if cache_key in query_cache:
                 w.writerow(dict(query_cache[cache_key], query_id=q))
                 continue
@@ -112,9 +117,11 @@ def main():
             cache = {}
             for i in comparable:
                 ts = states[i][0]
-                if ts not in cache:
-                    cache[ts] = identity(a, seq, ts)
-                matches, cols = cache[ts]
+                reverse = args.alignment_order == 'metadata-order' and metadata_order[i] < metadata_order[q]
+                pair_key = (ts, reverse)
+                if pair_key not in cache:
+                    cache[pair_key] = identity(a, ts, seq) if reverse else identity(a, seq, ts)
+                matches, cols = cache[pair_key]
                 score = matches / cols
                 if score > best:
                     best, bestpair, ties = score, (i, matches, cols), 1
@@ -139,7 +146,8 @@ def main():
             query_cache[cache_key] = result
             w.writerow(dict(result, query_id=q))
     audit = {'method':'global BLOSUM62 open=-10 extend=-0.5; first optimal alignment; matched residues / alignment columns; cross-category=0',
-             'chain_policy':args.chain_policy, 'warning':'Chain handling and author historical software unverified; not exact reproduction.',
+             'chain_policy':args.chain_policy, 'alignment_order':args.alignment_order,
+             'warning':'Chain handling, historical input order, and author software unverified; not exact reproduction.',
              'biopython':Bio.__version__, 'metadata_sha256':digest(args.metadata),
              'train_sha256':digest(args.train), 'query_sha256':digest(args.query), 'output_sha256':digest(out),
              'train_total':len(train), 'query_total':len(query),
