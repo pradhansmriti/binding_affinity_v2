@@ -23,7 +23,7 @@ See [next steps](NEXT-STEPS.md), [reproduction notes](REPRODUCTION-NOTES.md), an
 
 ## Stage 2 — Audit generalization and benchmark assumptions
 
-Begin with an independent audit of protein, ligand, and interaction similarities, followed by error analysis, split and threshold comparisons, and label-policy experiments. These can proceed alongside the remaining paper evaluations. The [research backlog](DEFERRED-EXTENSIONS.md) records the plan; E01–E09 remain unstarted.
+Begin with an independent audit of protein, ligand, and interaction similarities, followed by error analysis, split and threshold comparisons, and label-policy experiments. These can proceed alongside the remaining paper evaluations. The [research backlog](DEFERRED-EXTENSIONS.md) records the plan and the initial exploratory ligand error analysis; the broader E01–E09 experiments remain open.
 
 ## Stage 3 — Test remedies and synthesize findings
 

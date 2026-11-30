@@ -23,6 +23,10 @@ Checkboxes track whether each question or experiment is complete. The experiment
 - [ ] Q09 — Does training neighborhood density affect prediction accuracy?
 - [ ] E09 — [Experiment summary](experiments/E09.md)
 
-E00 internal and BDB2020+ baselines have been evaluated, but reproduction work remains open. E01–E09 are deferred; see the [backlog](DEFERRED-EXTENSIONS.md) for priorities, effort, and the plan of action.
+- [ ] Q10 — How should protein–ligand interaction similarity be defined and evaluated?
+- [ ] E10 — Protein chain-policy sensitivity
+- [ ] E11 — Interaction fingerprint preparation feasibility
+
+E00 internal and BDB2020+ baselines have been evaluated, but reproduction work remains open. E07 has an exploratory ligand analysis; the broader experiments remain open; see the [backlog](DEFERRED-EXTENSIONS.md) for priorities, effort, and the plan of action.
 
 Detailed prerequisite and evaluation tasks remain in [NEXT-STEPS.md](NEXT-STEPS.md).

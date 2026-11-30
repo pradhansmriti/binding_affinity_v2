@@ -16,6 +16,8 @@ Train on CL1 noncovalent complexes; validate and test on CL2 noncovalent complex
 
 The split controls protein and ligand similarity, rather than relying on time alone. Independent BDB2020+ and target-specific Mpro/EGFR evaluations follow the internal benchmark. Docked-pose evaluation is a separate later reproduction stage.
 
+**Split reproduction goal:** Reproduce and verify the authors' similarity-based train, validation and test splitting as part of the paper reproduction. Audit the full released split assignments against the published protein and ligand thresholds for all three split pairs, reporting coverage and any apparent violations. Separately attempt to reconstruct the authors' grouping and assignment procedure and compare resulting membership with the released assignments; threshold compliance alone does not prove identical split generation. Record unresolved sequence, multi-chain, ligand preparation, ordering and random-seed details before claiming an exact reproduction. The filtered RF-Score cohorts are useful subset checks, not a substitute for auditing the full released splits.
+
 ## Located official materials
 
 All paths below are relative to the upstream checkout.
