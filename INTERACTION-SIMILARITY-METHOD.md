@@ -1,6 +1,12 @@
 # Interaction-pattern nearest-neighbor method
 
+This document records one paper-inspired candidate under the separate [Q01 interaction similarity research question](DEFERRED-EXTENSIONS.md#q01--interaction-similarity-methods); it does not define the only representation to investigate.
+
 Status: **nearest-neighbor score implemented and tested on synthetic vectors; fingerprint generation and real-data calculations remain unresolved**. This audit concerns the ligand–protein interaction pattern, not a ligand-free structural alignment of binding pockets. It is intended to provide one nearest training complex for each evaluation complex, for subsequent exploratory comparison with frozen RF-Score prediction errors.
+
+## Practical direction
+
+The released split is described as controlling protein and ligand similarity; interaction similarity is reported as an analysis, not established here as a split-selection criterion. Proceed with a clearly labeled exploratory interaction measure without making exact reconstruction or author reference vectors a prerequisite. The paper does provide the fingerprint dimensionality and similarity formula, but its full generation settings and preparation are not established. A defensible candidate still needs a reproducible, pinned preparation and fingerprint workflow, checks of chemical conversion and chain selection, and explicit failure and coverage reporting. Do not interpret this measure as verifying the published split thresholds or as an exact reproduction of the authors' interaction results.
 
 ## Paper comparison
 
@@ -49,6 +55,14 @@ The [candidate trial wrapper](scripts/interaction_ifpscore_trial.py) now copies 
 The separate [conversion-audit script](scripts/audit_interaction_ligand_conversion.py) compares indexed atoms and bonds, formal charge, stereochemical information, coordinates, and sanitized isomeric SMILES in an SDF → PDB → RDKit round trip. Its [three-structure record](outputs/similarity/interaction-ligand-conversion-sample.json) found equal indexed atomic numbers and connectivity in all three, no raw atom-property differences, and maximum coordinate rounding of 0.0005 Å. In 6fhq, five raw aromatic bonds were encoded as alternating single/double bonds; sanitization recovered the same isomeric SMILES. In **6mj7**, sanitized isomeric SMILES differ because the SDF specifies N=C bond stereochemistry that is not present after the PDB round trip. The candidate fingerprint's listed properties do not explicitly include stereochemistry, but whether conversion alters its output for other reasons or examples is not established. Atom index comparisons assume that equal element ordering corresponds to the same atoms; the tool does not prove a unique atom mapping. Equivalent SMILES in two cases likewise do not validate protonation against experimental conditions or verify the authors' preparations. A synthetic explicit-hydrogen round-trip test plus the existing three score tests pass.
 
 The candidate toolkit's `select_protein_chains` also selects chains using **average atom–ligand distances** relative to the minimum, not simply a 4.5 Å minimum-contact cutoff; inspect this choice and its impact on representative multichain structures before scaling. Next resolve or explicitly justify a source-preserving ligand preparation, obtain author/reference vectors or settings if possible, and build a genuinely reproducible environment with documented adapters and independent chemical validation. Do not interpret these three candidate vectors as a cohort similarity result.
+
+### Broader conversion feasibility check (2026-11-30)
+
+We applied the same round-trip audit with RDKit 2026.03.6 to a deterministic convenience sample of 100 SDF files: sort the 5,316 available `refined-set/*/*_ligand.sdf` paths lexicographically and select zero-based indices `floor(i*(5316-1)/99)` for `i=0,...,99`. The [per-input record](outputs/similarity/interaction-ligand-conversion-100.json) includes source hashes, failures and successful comparisons. This sample is neither random nor restricted to the frozen cohorts; its counts are not estimates of population failure rates.
+
+Of 100 inputs, 87 completed the full audit. Twelve could not be kekulized when writing the PDB; independent sanitization of those source SDF molecules also failed to kekulize. For 6pvv, the source sanitized and the PDB was written, but sanitizing the PDB read back failed on phosphorus valence. Among the 87 completed, ten had different sanitized isomeric SMILES, nine had raw indexed atom-property differences, and 67 had raw bond-property differences. These categories can overlap; a raw difference is not necessarily a chemically meaningful change. Indexed atomic numbers and connectivity were equal for all 87; maximum absolute coordinate rounding was approximately 0.0005 Å. These checks do not prove atom correspondence or equivalent experimental protonation, and SMILES differences alone do not identify their causes or quantify fingerprint impact.
+
+The result shows the candidate SDF-to-PDB preparation cannot simply be assumed usable across inputs. Inspect the ten differing representations and the failed cases, compare a chemically validated preparation and its fingerprint outputs, and retain explicit failure coverage before scaling. The sample says nothing about exact LP-PDBBind author preprocessing.
 
 ## Other pocket and interaction measures
 

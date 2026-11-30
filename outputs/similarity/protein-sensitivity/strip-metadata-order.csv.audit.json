@@ -1,0 +1,15 @@
+{
+  "method": "global BLOSUM62 open=-10 extend=-0.5; first optimal alignment; matched residues / alignment columns; cross-category=0",
+  "chain_policy": "strip",
+  "alignment_order": "metadata-order",
+  "warning": "Chain handling, historical input order, and author software unverified; not exact reproduction.",
+  "biopython": "1.88",
+  "metadata_sha256": "7bb4e54e66c0c58ab74263edb8c2a2d677c2474cfc4ae4dec1eb31a231b10f8a",
+  "train_sha256": "815dac5ed6a355de42f84cd6441c15c5f17893ca71e1e6b9ba76851c63455980",
+  "query_sha256": "2852c7331fa383517b9b043a6824344e00c875b41953ed5c6e91735fd56a8675",
+  "output_sha256": "a04b0f53e4a187b4ed79bbc9a6bace27be7a1d4f539d83a2a62391c91c3413b8",
+  "train_total": 7393,
+  "query_total": 6,
+  "invalid_train": {},
+  "invalid_query": {}
+}

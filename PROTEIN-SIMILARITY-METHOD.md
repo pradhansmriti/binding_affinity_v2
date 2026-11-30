@@ -2,6 +2,12 @@
 
 Status: **published-paper definition reconciled, exact implementation unresolved; not calculated**. No nearest-neighbor table has been generated. The frozen baseline cohort has 7,393 training complexes, 958 validation complexes, 2,171 internal test complexes and 115 BDB2020+ complexes. Compare each evaluation cohort separately to the same frozen training IDs; preserve all complex IDs and report failures.
 
+## Decision and next step
+
+Proceed with an independent comparison of chain-handling policies rather than waiting for exact reconstruction of the authors' implementation. First define and document the alternatives and a larger, reproducibly selected sample before inspecting its results. Compare the existing `strip` concatenation and `reject` incomplete-coverage baseline with an explicitly specified chain-wise policy; the proposed contacting-chain approach below is a candidate, with sequence source, chain selection, aggregation, coverage and category rules fixed before execution. Report both scores and nearest-neighbor changes, candidate coverage, failures and computational cost, including sensitivity to alignment order where feasible. Keep comparisons on common inputs and cohorts where possible, and distinguish effects of chain policy from changes in sequence source or category rules.
+
+Use this evidence to select and clearly label policies for a full exploratory cohort run. Historical author inputs or reference outputs remain valuable for comparison if obtained, but are not a prerequisite for this work. No alternative should be described as paper-exact without independent evidence.
+
 ## Published version and author-code verification
 
 The project's authoritative comparison is Li et al., *J. Phys. Chem. B* **130** (2026), 730–740, DOI [10.1021/acs.jpcb.5c08598](https://doi.org/10.1021/acs.jpcb.5c08598). The publisher supplement (`jp5c08598_si_001.pdf`, SHA-256 `2c565ab2aa60e94bc750852e60557413c525855dd11269cc9b8248a7e667f1ad`) was rechecked, pp. S3–S4. It confirms that PDBBind SEQRES sequences were separated by `:` between chains, RCSB header keywords defined functional categories, and cross-category protein similarity was set to zero. Same-category pairs were globally aligned and similarity defined by aligned matches divided by alignment length; the journal main text specifies matched residues. The supplement does not prescribe the handling of the colon delimiters, tie selection, or gap-scoring parameters.
@@ -26,7 +32,21 @@ Further source inspection: pinned `dataset_creation/prepare_info.ipynb` cell 13 
 
 A timing pilot with the frozen 7,393 training records and ten validation records took 29.4 seconds using the `strip` assumption on the existing machine; it was a timing check, not a representative cohort result. Full validation and test have 769 and 1,119 distinct category/stripped-sequence combinations respectively, so a full single-process run may take substantial time. No complete internal-cohort results are reported yet.
 
-Once reconciled, the paper-matched candidate is the maximum similarity between each query and all 7,393 frozen training examples, where cross-category pairs receive the paper's zero and same-category pairs use its alignment definition. Report all ties, missing/invalid input, candidate counts and input provenance. Compare the cohort with the paper's Figure 1 cohort before interpreting agreement; these are not automatically the same population.
+### Small policy sensitivity pilot
+
+On 2026-11-30, a [reproducible pilot](scripts/protein_sensitivity_pilot.py) selected the first three lexicographically sorted frozen validation IDs with a colon and the first three without one, independently of scores, and compared each with all 7,393 frozen training IDs. The selection is deliberately small and not representative. It used the released metadata, frozen seed-0 membership, and Biopython 1.88. The [selected IDs](outputs/similarity/protein-sensitivity/query-ids.csv), generated training IDs, outputs and input/output hashes are in [the pilot directory](outputs/similarity/protein-sensitivity/). Reproduce with:
+
+```sh
+../binding_affinity_v2/.conda-isolated/bin/python scripts/protein_sensitivity_pilot.py \
+  --metadata ../binding_affinity_v2/data/source/LP_PDBBind.csv \
+  --train ../binding_affinity_v2/runs/rfscore-fixed-100-3/train-seed-0.csv \
+  --validation ../binding_affinity_v2/runs/rfscore-fixed-100-3/val-seed-0.csv \
+  --output-dir outputs/similarity/protein-sensitivity
+```
+
+Under `reject`, all three colon-containing queries failed and the other three had partial maxima because 3–314 same-category training records were excluded. Under `strip`, all six returned candidates; for two single-chain queries, `1a4h` and `1amw`, the nearest neighbor changed from `5y3n` to `2gfd`, and their maxima rose from 0.1822 and 0.1780 respectively to 0.2414. For `1a28`, the nearest neighbor and maximum were unchanged. Both tested alignment orders produced identical nearest-neighbor results in these six cases; this does not rule out order effects elsewhere or validate either order. The higher `strip` values include assumed concatenations, whereas `reject` values are maxima over an incomplete candidate set: neither establishes the true paper score. `status=ok` only indicates no candidates were excluded by that run's stated rules, not author-method validation.
+
+For each selected exploratory policy, calculate the maximum similarity between each query and the frozen training population under that policy's explicitly stated rules. Report ties, missing/invalid input, candidate counts and input provenance. A paper-matched claim requires separate reconciliation; compare cohorts with the paper's Figure 1 before interpreting agreement, since these are not automatically the same population.
 
 ## What the paper specifies
 

@@ -1,0 +1,7 @@
+query_id,nearest_training_id,similarity,matches,alignment_columns,tie_count,eligible_training,excluded_same_category,status
+1a0q,,,,,,,,unresolved_chain_separator
+1a28,1rjk,0.21071428571428572,59,280,1,7079,314,partial
+1a4h,5y3n,0.18220338983050846,86,472,1,7390,3,partial
+1a52,,,,,,,,unresolved_chain_separator
+1aj7,,,,,,,,unresolved_chain_separator
+1amw,5y3n,0.17796610169491525,84,472,1,7390,3,partial

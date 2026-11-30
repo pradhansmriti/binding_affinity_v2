@@ -9,6 +9,26 @@ V2 starts with a reproduction of RF-Score, then tests specific limitations of
 the benchmark and evaluates proposed fixes. The rebuttal will distinguish
 confirmed findings, discrepancies, and hypotheses that remain open.
 
+## Q01 — How should protein–ligand interaction similarity be defined and evaluated?
+
+Study interaction similarity as a separate research question, with alternative
+fingerprints, contact definitions, structural representations, and evaluation
+strategies. The paper-inspired fingerprint is one candidate, not the definition
+of the question. See the [interaction research plan](DEFERRED-EXTENSIONS.md#q01--interaction-similarity-methods) and [current method notes](INTERACTION-SIMILARITY-METHOD.md).
+
+## Q02 — How do protein and ligand similarities relate to benchmark generalization?
+
+Audit nearest-training similarities and their relationship to prediction errors,
+including the sensitivity of protein similarity to chain handling. See the
+[research backlog](DEFERRED-EXTENSIONS.md) and the [ligand](LIGAND-SIMILARITY-METHOD.md)
+and [protein](PROTEIN-SIMILARITY-METHOD.md) method notes.
+
+## Q03 — Can we reproduce the LP-PDBBind reported results?
+
+Reproduce the fixed RF-Score baseline and evaluate the remaining paper claims,
+while documenting differences in settings, inputs and units. See [baseline results](BASELINE-RESULTS.md)
+and [reproduction notes](REPRODUCTION-NOTES.md).
+
 ## E00 progress
 
 - Pinned the released metadata and RF notebook at upstream commit
